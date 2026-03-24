@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Products</title>
+
+<style>
+body {
+  font-family: Arial;
+  text-align:center;
+  background:#f5f5f5;
+}
+
+.section {
+  margin:20px;
+  padding:15px;
+  background:white;
+  border-radius:10px;
+}
+
+/* Call button */
+.call-btn {
+  background:green;
+  color:white;
+  padding:8px 15px;
+  border:none;
+  border-radius:5px;
+  cursor:pointer;
+  margin-bottom:10px;
+}
+
+/* No result message */
+#noResult {
+  color:red;
+  font-size:18px;
+  display:none;
+}
+</style>
+
+<script>
+// Worker numbers
+let workers = ["8189871002","9677312893","8667347475"];
+let index = 0;
+
+// Uber-like auto assign
+function callWorker() {
+  let number = workers[index];
+  index = (index + 1) % workers.length;
+
+  window.open("tel:" + number);
+}
+
+// Search + Section filter
+function getSearch() {
+  let params = new URLSearchParams(window.location.search);
+  let search = params.get("search");
+
+  if(search) {
+    search = search.toLowerCase();
+
+    let sections = document.querySelectorAll(".section");
+    let anyFound = false;
+
+    sections.forEach(section => {
+      let items = section.querySelectorAll(".item");
+      let found = false;
+
+      items.forEach(item => {
+        if(item.innerText.toLowerCase().includes(search)) {
+          item.style.display = "block";
+          found = true;
+          anyFound = true;
+        } else {
+          item.style.display = "none";
+        }
+      });
+
+      // Show only matched section
+      section.style.display = found ? "block" : "none";
+    });
+
+    // No result message
+    if(!anyFound) {
+      document.getElementById("noResult").style.display = "block";
+    }
+  }
+}
+
+window.onload = getSearch;
+</script>
+
+</head>
+
+<body>
+
+<h1>Block 1 Products</h1>
+
+<p id="noResult">No items found ❌</p>
+
+<div class="section" id="section1">
+<h2>Section 1</h2>
+<button class="call-btn" onclick="callWorker()">📞 Call Worker</button>
+<p class="item">Car Toy - Available</p>
+<p class="item">Doll Toy - Available</p>
+<p class="item">Playing Kit - Available</p>
+<p class="item">Doctor Set - Not Available</p>
+</div>
+
+<div class="section" id="section21">
+<h2>Section 2.1</h2>
+<button class="call-btn" onclick="callWorker()">📞 Call Worker</button>
+<p class="item">Chess Board - Available</p>
+<p class="item">Cream - Not Available</p>
+<p class="item">Dice - Available</p>
+<p class="item">Snake and Ladder - Available</p>
+</div>
+
+<div class="section" id="section22">
+<h2>Section 2.2</h2>
+<button class="call-btn" onclick="callWorker()">📞 Call Worker</button>
+<p class="item">Books - Available</p>
+<p class="item">Notes - Available</p>
+<p class="item">Diary - Available</p>
+<p class="item">Files - Available</p>
+</div>
+
+<div class="section" id="section31">
+<h2>Section 3.1</h2>
+<button class="call-btn" onclick="callWorker()">📞 Call Worker</button>
+<p class="item">Pens - Available</p>
+<p class="item">Markers - Available</p>
+<p class="item">Paints - Available</p>
+<p class="item">Color Pens - Available</p>
+</div>
+
+<div class="section" id="section32">
+<h2>Section 3.2</h2>
+<button class="call-btn" onclick="callWorker()">📞 Call Worker</button>
+<p class="item">Water Bottle - Available</p>
+<p class="item">Drinking Water - Available</p>
+</div>
+
+</body>
+</html>
